@@ -4,7 +4,48 @@ import Link from 'next/link';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import ConsultationForm from '@/modules/consultation/ConsultationForm';
 
-const SERVICES = [
+const SERVICES: {
+  name: { en: string; ja: string };
+  bestFor: { en: string; ja: string };
+  price: string;
+  tag?: { en: string; ja: string };
+}[] = [
+  {
+    name: { en: 'Custom Internal Business System', ja: '業務システム開発（カスタム）' },
+    bestFor: {
+      en: 'Manufacturers, distributors, logistics — replacing paper, fax & Excel workflows',
+      ja: '製造・卸・物流 — 紙・FAX・Excel業務のデジタル化',
+    },
+    price: '¥1,000,000〜',
+    tag: { en: 'Enterprise', ja: '法人向け' },
+  },
+  {
+    name: { en: 'AI Workflow Automation', ja: 'AI業務自動化' },
+    bestFor: {
+      en: 'Document reading (fax/OCR), report generation, data entry, approvals',
+      ja: 'FAX・帳票読取（OCR）、レポート自動生成、データ入力、承認フロー',
+    },
+    price: '¥300,000〜',
+    tag: { en: 'Enterprise', ja: '法人向け' },
+  },
+  {
+    name: { en: 'AI Data Analytics & Dashboards', ja: 'AIデータ分析・ダッシュボード' },
+    bestFor: {
+      en: 'Sales, inventory & delivery insights, demand forecasting, waste reduction',
+      ja: '売上・在庫・配送の可視化、需要予測、廃棄ロス削減',
+    },
+    price: '¥300,000〜',
+    tag: { en: 'Enterprise', ja: '法人向け' },
+  },
+  {
+    name: { en: 'AI Engineering Retainer / DX Consulting', ja: 'AIエンジニアリング顧問・DXコンサルティング' },
+    bestFor: {
+      en: 'Ongoing AI roadmap, LLM integration, subsidy-ready project planning',
+      ja: '継続的なAI導入支援、LLM統合、補助金申請を見据えた計画策定',
+    },
+    price: '¥100,000〜/月',
+    tag: { en: 'Enterprise', ja: '法人向け' },
+  },
   {
     name: { en: 'Modern Landing Page Website', ja: 'モダンランディングページ' },
     bestFor: { en: 'Cafes, salons, gyms, tutors, local shops', ja: 'カフェ、サロン、ジム、個人塾、地元店舗' },
@@ -78,7 +119,7 @@ const PACKAGES = [
   },
   {
     rank: '🥈',
-    badge: { en: 'Recurring Revenue', ja: '定期収益プラン' },
+    badge: { en: 'Ongoing Care', ja: '安心サポート' },
     name: { en: 'Monthly Support Plan', ja: '月額サポートプラン' },
     price: '¥10,000–¥30,000/月',
     color: 'from-teal-500 to-cyan-600',
@@ -105,7 +146,7 @@ const PACKAGES = [
   },
   {
     rank: '🥉',
-    badge: { en: 'Differentiator', ja: '差別化要素' },
+    badge: { en: 'AI-Powered', ja: 'AI活用' },
     name: { en: 'AI Features & Integration', ja: 'AI機能・インテグレーション' },
     price: '¥100,000–¥400,000',
     color: 'from-purple-500 to-pink-600',
@@ -132,6 +173,88 @@ const PACKAGES = [
   },
 ];
 
+const ENTERPRISE_CAPABILITIES = [
+  {
+    icon: '🗂️',
+    title: { en: 'Paper → Digital Operations', ja: '紙業務のデジタル化' },
+    desc: {
+      en: 'Orders, deliveries, inventory and expiry tracking moved off paper, fax and spreadsheets into one system your staff actually use.',
+      ja: '受発注・配送・在庫・賞味期限管理を、紙・FAX・Excelから現場で使える一つのシステムへ。',
+    },
+  },
+  {
+    icon: '⚙️',
+    title: { en: 'AI Workflow Automation', ja: 'AIによる業務自動化' },
+    desc: {
+      en: 'LLM-powered document reading, auto-generated reports and automated hand-offs that cut after-hours work and manual entry.',
+      ja: 'LLMによる帳票読取、レポート自動生成、業務の自動連携で、時間外対応と手入力を削減。',
+    },
+  },
+  {
+    icon: '📈',
+    title: { en: 'Analytics That Drive Revenue', ja: '売上につながるデータ分析' },
+    desc: {
+      en: 'Dashboards and AI analysis of orders, stock and deliveries — so you spot trends, forecast demand and reduce waste.',
+      ja: '受注・在庫・配送データをAIで分析・可視化。傾向把握、需要予測、廃棄ロス削減へ。',
+    },
+  },
+  {
+    icon: '🔌',
+    title: { en: 'Integrations & Hardware', ja: 'システム連携・機器連携' },
+    desc: {
+      en: 'Connect existing tools, RFID, route mapping and delivery tracking — built on Claude / GPT, Next.js and PostgreSQL.',
+      ja: '既存ツール、RFID、配送ルート・追跡との連携。Claude / GPT・Next.js・PostgreSQLで構築。',
+    },
+  },
+];
+
+const CASE_STUDIES = [
+  {
+    client: { en: 'Yamasyoku', ja: '山食' },
+    industry: { en: 'Order & delivery operations', ja: '受発注・配送業務' },
+    summary: {
+      en: 'Replacing a pen-and-paper order and delivery process with an internal web platform built around automation, analytics and AI.',
+      ja: '手書きの受発注・配送業務を、自動化・データ分析・AIを組み込んだ社内Webプラットフォームへ移行。',
+    },
+    points: {
+      en: [
+        'Digital order, stock & expiry-date management',
+        'Fax upload with AI document reading',
+        'Order / delivery / inventory analytics & reports',
+        'RFID integration and delivery route tracking',
+        'Goal: less off-hours work and less wasted stock',
+      ],
+      ja: [
+        '受発注・在庫・賞味期限のデジタル管理',
+        'FAXアップロードとAIによる帳票読取',
+        '受注・配送・在庫の分析とレポート生成',
+        'RFID連携・配送ルート追跡',
+        '目標：時間外対応と廃棄ロスの削減',
+      ],
+    },
+  },
+  {
+    client: { en: 'Nankai Kakou', ja: 'Nankai Kakou' },
+    industry: { en: 'Internal workflow & AI integration', ja: '社内業務・AI導入' },
+    summary: {
+      en: 'Custom internal tooling and AI-assisted workflow automation to streamline day-to-day operations.',
+      ja: '日常業務を効率化するための、カスタム社内ツールとAIによる業務自動化。',
+    },
+    points: {
+      en: [
+        'Internal workflow analysis & DX planning',
+        'Custom web tooling for operations staff',
+        'AI-assisted data processing & reporting',
+      ],
+      ja: [
+        '社内業務の分析・DX計画',
+        '現場スタッフ向けカスタムWebツール',
+        'AIによるデータ処理・レポート作成',
+      ],
+    },
+  },
+];
+
 export default function ServicesPage() {
   const { language } = useLanguage();
   const ja = language === 'ja';
@@ -153,8 +276,8 @@ export default function ServicesPage() {
           </h1>
           <p className="text-lg md:text-xl text-indigo-100 dark:text-gray-300 max-w-2xl mx-auto mb-10">
             {ja
-              ? 'モダンなウェブデザインとAI技術を組み合わせ、関西の中小企業をデジタルで成長させます。英語・日本語完全対応。'
-              : 'Modern web design meets practical AI. Helping Kansai small businesses grow online — in English and Japanese.'}
+              ? 'ウェブサイトから社内業務システムまで。AIエンジニアリングで業務効率と売上の両方を伸ばします。英語・日本語完全対応。'
+              : 'From websites to internal business systems — AI engineering that streamlines your operations and grows revenue. In English and Japanese.'}
           </p>
           <a
             href="#consultation-form"
@@ -182,14 +305,15 @@ export default function ServicesPage() {
             </p>
             <p className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
               {ja
-                ? '関西ビジネスのためのバイリンガル Web & AI パートナー'
-                : 'Your Bilingual Web & AI Partner for Kansai Business'}
+                ? 'ウェブから社内DXまで対応する、バイリンガルAIエンジニアリングパートナー'
+                : 'Your Bilingual AI Engineering Partner — from websites to internal DX'}
             </p>
           </div>
           <div className="flex gap-3 flex-wrap justify-center">
             {[
               { en: 'English / Japanese', ja: '英語・日本語' },
-              { en: 'AI-Powered', ja: 'AI活用' },
+              { en: 'AI Engineering', ja: 'AIエンジニアリング' },
+              { en: 'Enterprise DX', ja: '法人DX' },
               { en: 'Kansai-Based', ja: '関西拠点' },
             ].map((tag) => (
               <span
@@ -260,6 +384,94 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Enterprise AI engineering */}
+      <section className="py-20 px-4 bg-white dark:bg-dark-surface border-y border-light-border dark:border-dark-border">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-14">
+            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 mb-4">
+              {ja ? '法人向け' : 'Enterprise'}
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">
+              {ja ? 'カスタム法人ソリューション' : 'Custom Enterprise Solutions'}
+            </h2>
+            <p className="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
+              {ja
+                ? 'AIエンジニアリングはアプリだけのものではありません。社内業務の自動化、データ活用、売上向上のためのシステムを一から設計・構築します。'
+                : "AI engineering isn't just for apps. We design and build systems that automate internal workflows, put your data to work, and grow revenue."}
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            {ENTERPRISE_CAPABILITIES.map((cap) => (
+              <div
+                key={cap.title.en}
+                className="bg-light-bg dark:bg-dark-card rounded-2xl border border-light-border dark:border-dark-border p-6"
+              >
+                <div className="text-3xl mb-4">{cap.icon}</div>
+                <h3 className="font-bold text-lg mb-2 text-gray-900 dark:text-white">
+                  {ja ? cap.title.ja : cap.title.en}
+                </h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                  {ja ? cap.desc.ja : cap.desc.en}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="text-2xl font-bold text-center mb-8">
+            {ja ? '導入事例' : 'Client Work'}
+          </h3>
+          <div className="grid md:grid-cols-2 gap-8 mb-12">
+            {CASE_STUDIES.map((cs) => (
+              <div
+                key={cs.client.en}
+                className="rounded-2xl border-2 border-amber-400 dark:border-amber-500 bg-white dark:bg-dark-card shadow-lg overflow-hidden flex flex-col"
+              >
+                <div className="bg-gradient-to-r from-amber-500 to-orange-600 p-6 text-white">
+                  <p className="text-xs font-bold uppercase tracking-wider opacity-90 mb-1">
+                    {ja ? cs.industry.ja : cs.industry.en}
+                  </p>
+                  <h4 className="text-2xl font-extrabold">{ja ? cs.client.ja : cs.client.en}</h4>
+                </div>
+                <div className="p-6 flex-1">
+                  <p className="text-sm text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
+                    {ja ? cs.summary.ja : cs.summary.en}
+                  </p>
+                  <ul className="space-y-2">
+                    {(ja ? cs.points.ja : cs.points.en).map((p) => (
+                      <li key={p} className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
+                        <svg className="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <p className="text-gray-500 dark:text-gray-400 mb-2">
+              {ja ? '法人プロジェクト：' : 'Enterprise projects:'}{' '}
+              <span className="font-extrabold text-2xl text-amber-600 dark:text-amber-400">¥1,000,000〜</span>
+            </p>
+            <p className="text-xs text-gray-400 dark:text-gray-500 mb-6">
+              {ja
+                ? '要件定義後にお見積り。補助金・助成金の活用もご相談ください。'
+                : 'Quoted after a scoping session. Ask us about local government DX subsidies.'}
+            </p>
+            <a
+              href="#consultation-form"
+              className="inline-block py-3 px-8 rounded-xl font-semibold text-sm bg-gradient-to-r from-amber-500 to-orange-600 text-white hover:opacity-90 transition"
+            >
+              {ja ? '業務課題を相談する' : 'Talk About Your Workflow'}
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Full services table */}
       <section className="py-20 px-4 bg-white dark:bg-dark-surface">
         <div className="max-w-5xl mx-auto">
@@ -302,7 +514,13 @@ export default function ServicesPage() {
                         {ja ? svc.name.ja : svc.name.en}
                       </span>
                       {svc.tag && (
-                        <span className="ml-2 px-2 py-0.5 text-xs rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">
+                        <span
+                          className={`ml-2 px-2 py-0.5 text-xs rounded-full ${
+                            svc.tag.en === 'Enterprise'
+                              ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300'
+                              : 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300'
+                          }`}
+                        >
                           {ja ? svc.tag.ja : svc.tag.en}
                         </span>
                       )}
@@ -350,8 +568,8 @@ export default function ServicesPage() {
                 icon: '🤖',
                 title: { en: 'AI-Ready', ja: 'AI対応' },
                 desc: {
-                  en: 'Few Kansai developers confidently offer AI chatbots and automation. We do.',
-                  ja: '関西でAIチャットボットや自動化を自信を持って提供できる開発者は少ない。私たちは違います。',
+                  en: 'Not just chatbots — real AI engineering that automates internal workflows and turns your data into revenue.',
+                  ja: 'チャットボットだけではありません。社内業務を自動化し、データを売上につなげる本格的なAIエンジニアリング。',
                 },
               },
               {
